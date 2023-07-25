@@ -58,3 +58,65 @@ Extends DB. Implements CRUD functionality on the cataloguers table.
 | **selectFromName** | name | Updates the object with the cataloguer owning the input name. Empty object otherwise |
 | **selectTop** | limit | Select the top (limit) cataloguers with most items described |
 | **getTotal** | | Total number of registered cataloguers |
+
+### Clase
+
+Extends DB. Implements CRUD functionality on the class table
+
+| **Methods** | **Inputs** | **Output** |
+| --- | --- | --- |
+| **selectChildren** | parentID | Updates the object list with the children of the given ID |
+| **selectByDefinition** | Schema definition, parentID | Updates the object list with |
+| **getAncentry** | | Recursive function. Returns the ancestry for the current object. Called after select |
+| **isAncentor** | classID | True if the given classID is an ancestor of the current object |
+| **getMetadataArray** | | Returns a flat array with the metadata properties key-value pairs. |
+
+### Item
+
+Extends DB. Implements CRUD functionality on the Item Table.
+
+The metadata structure that is stored as json on the database is parsed to an associative array for in-memory manipulation. There is a hard limit on how deep the metadata structure can be as defined in the definitions/workflow.json file. At most, it can be "two levels deep", that is why some of the functions accept a maximum of two path parameters. This limit is by design, to prevent over complication of metadata schemas.
+
+| **Methods** | **Inputs** | **Output** |
+| --- | --- | --- |
+| **updateValue** | path,key,value | Updates the key-value pair on the given path in the in-memory metadata array. |
+| **addElement** | path,keyValueArray | Add the key-value array on the given path to the the in-memory metadata array. |
+| **addElementMultiple** | path, keyValueArray, path2, parentid | Adds a multiple element to the in-memory metadata array |
+| **deleteElement** | path, id, path2, parentid | Deletes the element (everything under it ) from the metadata array |
+| **getElement** | path | Retuns the portion of the metadata array corresponding to the path |
+| **getValue** | path,key | Returns the value from [path][key] or NULL if the path or the key not defined. |
+| **exists** | title, classID | Return the swallowID of the found item or false otherwise |
+| **prepareJson** | json | Prepares a json string for storage on the database |
+| **selectLatests** | limit | Selects the newest created item regardless of the schema. |
+| **metadataQuery** | in\_query, cataloguer, class page, orderby, schema, page\_size | High-level abstraction that allows retrieving items based on different criteria. Including simple queries on the json metadata using boolean operators as well as filtering on the structured data. |
+| **selectCataloguerID** | cataloguerID | Retrieves all items created by the given cataloguer |
+| **selectClassID** | classID | Retieves all item for the given class |
+| **duplicate** | | Duplicates the current item on the database. Return the new SwallowID of the new item |
+
+### Map
+
+Model class to deal with the import maps. Two formats are supported: CSV and JSON. The general idea is to create a full record based on the target schema and include values when they exist. To do this the function traverses the target schema to create each section and key-values pairs, when creating these, tries to retrieve a value from the source record using the mapping.
+
+| **Methods** | **Inputs** | **Output** |
+| --- | --- | --- |
+| **load** | Path | Load the map defined in path into memory |
+| **validateControlledVocabulary** | Path,value | True if the value is defined in the controlled vocabulary defined on path. False otherwise |
+| **getSourceValueCSV** | Target Schema Key (string), source record (array) | Value of for the given key equivalent on the source record if present. Empty array if not. |
+| **getSourceValueJSON** | Target Schema Key (string), source record (array) | Value of for the given key equivalent on the source record if present. Empty array if not. |
+| **getSourceStepJSON** | Target schema step name (string),source record (array)
+ | Value of for the given step name on the source record. Empty array if not present |
+| **getSourceStepCSV** | Target Schema Step Name (string), source record (array | Value of for the given step name on the source record. Empty array if not present |
+| **mapRecord** | Source Record (array), format (string) | Mapped record |
+
+### Metadata
+
+Abstraction layer to manage the json portion of the records more easily.
+
+| **Methods** | **Inputs** | **Output** |
+| --- | --- | --- |
+| **getFields** |
+ | Arrays of the fields as defined on the definitions files. Each element is defined as follows [name=\>value, type=value] |
+| **getValue** | key | Get the value for the given key or an empty string. |
+| **setValue** | key, value | Sets the key to given value |
+| **getJson** | | Json encoded string of the values array |
+
