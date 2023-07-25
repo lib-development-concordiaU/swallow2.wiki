@@ -214,4 +214,37 @@ Example
 }
 ```
 
+## Import Maps
+Import Maps allow Swallow2 to batch ingest data from other sources such as third party systems, databases and spreadsheets. At the moment, it is possible to create maps or crosswalks for csv formatted data as well as JSON.
+
+```
+{
+    "source file type": "JSON", # JSON or CSV file type
+    "source schema": "Scuttle JSON file", # Source Schema name
+    "target schema": "web\_element", # target schema. Must match the name # definition on the Workflo
+    "fieldmap":[
+     { # imported records must be assigned to an existing cataloguer
+        "source_field":"author", # column or key name for the author
+        "target_field":"Cataloguer.email", # Fixed value
+        "type":"single" # Fixed value
+     },
+     { # imported records must be assigned to an existing class
+        "source_field":"class", # column or key name for the class id
+        "target_field":"Class.id", # Fixed value.
+         "type":"single" # Fixed value
+      },
+
+      {
+        "source_field":"field_name", # column or field name
+        "target_field":"step_name/field\_name",# Path and name on the target schema
+        "type":"single" # Cardinality of the field single or multiple.
+        },
+     ]
+}
+```
+
+Example
+```
+```
+
 
