@@ -150,3 +150,20 @@ Example: Shortened version of the Spoken Web rights controlled vocabulary
 
 ```
 
+
+### Taxonomy building and classes definition
+
+#### Building a taxonomy
+
+| **Field Name** | Mandatory | Description |
+| --- | --- | --- |
+| **"version"** | \* | # The name of the schema |
+| **"hierarchy":** | \* | # Nested array defining the classes structute |
+| **"label"** | \* | # class name |
+| **"definition"** | \* | # path the metadata field definition file |
+| **"sub\_classes":** | \* | # Array of sub classes (children classes) |
+| **"label"** | \* | |
+| **"definition"** | \* | |
+| **"sub\_classes":[]** | \* | # If is a final class set to an empty array |
+
+
