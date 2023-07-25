@@ -1,6 +1,6 @@
 Before using Swallow2 we need to configure the DB connection, SMTP server, and other things on the /Model/db.config.php file. Also is important to define at least one schema on the /Definitions folder.
 
-## 3.1Database and other configurations
+## Database and other configurations
 
 | **PARAMETER** | **VALUES** | **DESCRIPTION** |
 | --- | --- | --- |
@@ -8,8 +8,7 @@ Before using Swallow2 we need to configure the DB connection, SMTP server, and o
 | **$defaultSchema** | String | Name of the default Schema. Must be one the available schemas. |
 | **$GLOBALS['availableSchemas']** | Array of Strings | Names of all available schemas. The names must match de folder names on /Definitions. Avoid blank spaces |
 | **$GLOBALS['smtpServer']** | String | Address of the desired SMTP server to send email notifications |
-| **Database Configuration
- $username **** $password **** $host ****$dbname** | String | Connection parameters to connect with the MySQL database. |
+| **Database Configuration** $username,$password,$host,$dbname | String | Connection parameters to connect with the MySQL database. |
 
 ## Schema definition
 
