@@ -14,3 +14,13 @@ The software is written mostly in PHP following the MCV model. Some javascript f
      1. **Workflow.json**: Item level schema definition.
      2. **Classification**: Class level and taxonomy definitions. Contains at minimum a taxonomy.json file and at least one class definition file.
      3. **Vocabulary**: Series of json files with the controller vocabularies definitions. This folder can be empty.
+
+***
+## Database Diagram and Structure
+
+In Swallow2 the metadata definition and the values are very clearly separated, hence, the system’s flexibility and adaptability.
+
+The definitions consists in series of json files stored on the Definitions folder. These files describe each of the metadata fields: Name, cardinality, controlled vocabulary definition, help page and display element, for example, dropdown, short or long text input boxed.  We will explain these files in detail in the following sections. 
+
+On the other hand, the values for those fields for each described item are stored on a database. Figure 1 shows the ERE diagram for the Swallow2 database. Is a very simple structure that uses the NoSQL capabilities of MySQL to store the metadata values as unstructured json documents. Some values were kept on the relational portion of the database for rapid indexing and filtering. The same rationale was applied to the class table. 
+
