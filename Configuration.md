@@ -25,7 +25,7 @@ In the following sections, we will looking in more detail at each of the configu
 
 ![](https://github.com/lib-development-concordiaU/swallow2/blob/main/documentation/images/definition-files.png)
 
-_** Figure 2 - Definition files diagram and data flow**_
+** Figure 2 - Definition files diagram and data flow**
 
 ### Building a Workflow
 
@@ -33,15 +33,15 @@ _** Figure 2 - Definition files diagram and data flow**_
 
 | **Field Name** | Mandatory | Description |
 |--- | --- | ---|
-| " **schema\_version"** | \* | # The name of the schema |
-| "**steps"** | \* | # For complex schemas Swallow2 allows the use of steps. Steps will be rendered as separated pages on the UX |
-| " **name"** | \* | # The name of the step |
-| " **type"** | \* | # Cardinality of the step: single or multiple |
-| " **help"** | | # URL of a help page for the step. |
-| "**fields":** | | # Array of data fields |
-| " **name":** | \* | # label to be display on the UX and key used to store the value |
-| " **Type":** | \* | # UX element to use to input/edit the values: shorttext, longtext, dropdown|vocabulary, lookup |
-| " **Source":** | | # Path to the vocabulary file |
-| " **help":** | | # URL of the help page for this field |
-| " **multiple":** | | # yes if is a repeatable field |
+| **"schema\_version"** | \* | # The name of the schema |
+| **"steps"** | \* | # For complex schemas Swallow2 allows the use of steps. Steps will be rendered as separated pages on the UX |
+| **"name"** | \* | # The name of the step |
+| **"type"** | \* | # Cardinality of the step: single or multiple |
+| **"help"** | | # URL of a help page for the step. |
+| **"fields":** | | # Array of data fields |
+| **"name":** | \* | # label to be display on the UX and key used to store the value |
+| **"Type":** | \* | # UX element to use to input/edit the values: shorttext, longtext, dropdown|vocabulary, lookup |
+| **"Source":** | | # Path to the vocabulary file |
+| **"help":** | | # URL of the help page for this field |
+| **"multiple":** | | # yes if is a repeatable field |
 
