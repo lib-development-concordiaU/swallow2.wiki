@@ -101,10 +101,9 @@ Example: Item Description step of the Spoken Web Schema
 
 ```
 
-
+**Figure 3 - Example record editing screen**
 ![](https://github.com/lib-development-concordiaU/swallow2/blob/main/documentation/images/edit-item-screen.png)
 
-**Figure 3 - Example record editing screen**
 
 #### Controlled vocabularies
 | **Field Name** | Mandatory | Description |
@@ -113,9 +112,9 @@ Example: Item Description step of the Spoken Web Schema
 | **"label",** | \* | # Display label to use. Value to stored |
 | **"uri"** | | # URI pointing to the label concept. Used for linked data exports |
 
-```
-
 Example: Shortened version of the Spoken Web rights controlled vocabulary
+
+```
 {
     "values": [
       {
