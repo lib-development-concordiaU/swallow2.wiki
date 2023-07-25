@@ -236,7 +236,7 @@ Import Maps allow Swallow2 to batch ingest data from other sources such as third
 
       {
         "source_field":"field_name", # column or field name
-        "target_field":"step_name/field\_name",# Path and name on the target schema
+        "target_field":"step_name/field_name",# Path and name on the target schema
         "type":"single" # Cardinality of the field single or multiple.
         },
      ]
@@ -245,6 +245,46 @@ Import Maps allow Swallow2 to batch ingest data from other sources such as third
 
 Example
 ```
+{
+    "source file type": "JSON",
+    "source schema": "Scuttle JSON file",
+    "target schema": "web\_element",
+    "fieldmap":[
+        {
+            "source_field":"author",
+            "target_field":"Cataloguer.email",
+            "type":"single"
+        },
+        {
+
+            "source_field":"class",
+            "target_field":"Class.id",
+            "type":"single"
+        },
+
+        {
+            "source_field":"title",
+            "target_field":"Item_Description/title",
+            "type":"single"
+        },
+
+        {
+            "source_field":"description",
+            "target_field":"Item_Description/description",
+            "type":"single"
+        },
+        {
+            "source_field":"link",
+            "target_field":"Item_Description/link",
+            "type":"single"
+        },
+        {
+            "source_field":"categories",
+            "target_field":"Item_Description/category",
+            "type":"multiple"
+        }
+    ]
+}
 ```
 
 
