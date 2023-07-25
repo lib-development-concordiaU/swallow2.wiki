@@ -24,3 +24,5 @@ The definitions consists in series of json files stored on the Definitions folde
 
 On the other hand, the values for those fields for each described item are stored on a database. Figure 1 shows the ERE diagram for the Swallow2 database. Is a very simple structure that uses the NoSQL capabilities of MySQL to store the metadata values as unstructured json documents. Some values were kept on the relational portion of the database for rapid indexing and filtering. The same rationale was applied to the class table. 
 
+![ERE Diagram for the Swallow2 database](https://github.com/lib-development-concordiaU/swallow2/blob/main/documentation/images/swallow2-ERE.jpg)
+ERE Diagram for the Swallow2 database
