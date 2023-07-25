@@ -35,15 +35,15 @@ In the following sections, we will looking in more detail at each of the configu
 |--- | --- | ---|
 | **"schema\_version"** | \* | # The name of the schema |
 | **"steps"** | \* | # For complex schemas Swallow2 allows the use of steps. Steps will be rendered as separated pages on the UX |
-| **"name"** | \* | # The name of the step |
-| **"type"** | \* | # Cardinality of the step: single or multiple |
-| **"help"** | | # URL of a help page for the step. |
-| **"fields":** | | # Array of data fields |
-| fields->**"name":** | \* | # label to be display on the UX and key used to store the value |
-| fields->**"Type":** | \* | # UX element to use to input/edit the values: shorttext, longtext, dropdown|vocabulary, lookup |
-| fields->**"Source":** | | # Path to the vocabulary file |
-| fields->**"help":** | | # URL of the help page for this field |
-| fields->**"multiple":** | | # yes if is a repeatable field |
+| steps->**"name"** | \* | # The name of the step |
+| steps->**"type"** | \* | # Cardinality of the step: single or multiple |
+| steps->**"help"** | | # URL of a help page for the step. |
+| steps->**"fields":** | | # Array of data fields |
+| steps->fields->**"name":** | \* | # label to be display on the UX and key used to store the value |
+| steps->fields->**"Type":** | \* | # UX element to use to input/edit the values: shorttext, longtext, dropdown|vocabulary, lookup |
+| steps->fields->**"Source":** | | # Path to the vocabulary file |
+| steps->fields->**"help":** | | # URL of the help page for this field |
+| steps->fields->**"multiple":** | | # yes if is a repeatable field |
 
 Example: Item Description step of the Spoken Web Schema
 
@@ -102,6 +102,7 @@ Example: Item Description step of the Spoken Web Schema
 ```
 
 **Figure 3 - Example record editing screen**
+
 ![](https://github.com/lib-development-concordiaU/swallow2/blob/main/documentation/images/edit-item-screen.png)
 
 
