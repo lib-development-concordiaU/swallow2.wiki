@@ -25,7 +25,7 @@ In the following sections, we will looking in more detail at each of the configu
 
 ![](https://github.com/lib-development-concordiaU/swallow2/blob/main/documentation/images/definition-files.png)
 
-** Figure 2 - Definition files diagram and data flow**
+**Figure 2 - Definition files diagram and data flow**
 
 ### Building a Workflow
 
