@@ -131,3 +131,27 @@ Extends DB. Implements CRUD functionality for the permission table.
 | **add** | cataloguerID, classID, role | Creates a new permission on the DB. |
 | **delete** | cataloguerID, classID | Removes the permission from the DB |
 | **hasAccess** | cataloguerID, classID | True if the permission exists. False otherwise. |
+
+### Taxonomy
+
+Abstraction layer to help navigate the classification taxonomy tree defined in /Definitions/Classification/taxonomy.json
+
+| **Methods** | **Inputs** | **Output** |
+| --- | --- | --- |
+| **load** | path | Loads and parses the taxonomy file to memory |
+| **getChildren** | | Return a new taxonomy object with the children of the current element |
+| **nextSibling** | | Moves the current element to the next sibling |
+
+### Workflow
+
+Abstraction layer to help navigate the /Definitions/Workflow.json and the associated controlled vocabulary files.
+
+| **Methods** | **Inputs** | **Output** |
+| --- | --- | --- |
+| **load** | path | Loads and parses the workflow file to memory |
+| **loadFromVersion** | Schema name | Constructs the correct path to load the workflow file and calls load |
+| **getStep** | Step name | Returns the step with the given name with its fields. False other wise |
+| **getFields** | Step name | Returns the fields for the given step name |
+| **getLabel** | Step nameField nameField value | Retrieves the label value for the fields where the URI is stored Returns a Label String if succesful. False Otherwise. |
+| **getURI** | Step nameField nameField value | Retrieves the uri value for the given field and labelReturns URI if succesful. False Otherwise. |
+| **getVocabulary** | Field Name | Given a controlled vocabulary field name populates the vocabulary property.Returns True if succesful. False Otherwise. |
