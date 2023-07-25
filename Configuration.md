@@ -100,3 +100,54 @@ Example: Item Description step of the Spoken Web Schema
     },
 
 ```
+
+
+![](https://github.com/lib-development-concordiaU/swallow2/blob/main/documentation/images/edit-item-screen.png)
+
+**Figure 3 - Example record editing screen**
+
+#### Controlled vocabularies
+| **Field Name** | Mandatory | Description |
+| --- | --- | --- |
+| **"values":[** | \* | # Array of values |
+| **"label",** | \* | # Display label to use. Value to stored |
+| **"uri"** | | # URI pointing to the label concept. Used for linked data exports |
+
+```
+
+Example: Shortened version of the Spoken Web rights controlled vocabulary
+{
+    "values": [
+      {
+        "label": "The Public Domain Mark (PDM)",
+        "uri": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "label": "No Copyright non commercial reuse only (NoCNC)",
+        "uri": "http://rightsstatements.org/page/NoC-NC/1.0/?language=en"
+      },
+      {
+        "label": "No Copyright Other Known Legal Restriction (NoC-OKLR)",
+        "uri": "http://rightsstatements.org/page/NoC-OKLR/1.0/?language=en"
+      },
+      {
+        "label": "In Copyright (InC)",
+        "uri": "http://rightsstatements.org/vocab/InC/1.0/"
+      },
+      {
+        "label": "In Copyright Educational Use Permitted (InC-EDU)",
+        "uri": "http://rightsstatements.org/vocab/InC-EDU/1.0/"
+      },
+      {
+        "label": "Copyright Not Evaluated (CNE)",
+        "uri": "http://rightsstatements.org/vocab/CNE/1.0/"
+      },
+      {
+        "label": "The Creative Commons CC0 1.0 Universal Public Domain Dedication (CC0)",
+        "uri": "http://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ]
+  }
+
+```
+
