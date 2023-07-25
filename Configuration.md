@@ -1,0 +1,48 @@
+Before using Swallow2 we need to configure the DB connection, SMTP server, and other things on the /Model/db.config.php file. Also is important to define at least one schema on the /Definitions folder.
+
+## 3.1Database and other configurations
+
+| **PARAMETER** | **VALUES** | **DESCRIPTION** |
+| --- | --- | --- |
+| **$ldapAunthentication** | True or False | Whether to use a LDAP server for authentication. If true, go to /Controller/ldap/ldapAuth.php and configure the rest of the parameters there |
+| **$defaultSchema** | String | Name of the default Schema. Must be one the available schemas. |
+| **$GLOBALS['availableSchemas']** | Array of Strings | Names of all available schemas. The names must match de folder names on /Definitions. Avoid blank spaces |
+| **$GLOBALS['smtpServer']** | String | Address of the desired SMTP server to send email notifications |
+| **Database Configuration
+ $username **** $password **** $host ****$dbname** | String | Connection parameters to connect with the MySQL database. |
+
+## Schema definition
+
+The bulk of the configuration occurs on the definitions folder. Here is where the underlying metadata schema is defined as well some display options. Swallow2 is capable of handling multiple schema simultaneously, thus allowing user to describe multiple object types inside the same installation. This feature is also useful for evolving schemas because it allows to easily deploy new schema versions quickly without the need of migrating the existing records. Old records will remain accessible and editable in their version.
+
+The definitions files can be divided into two main types: classes and records
+
+- **Classes** : Classes are used to define repeatable information, common to many records, and organized in a hierarchy. Let's look at an example to better understand: An organization owns many collections that are organized into series. Is undesirable to include this information into every single record. It would be preferable to have this information in a structure that reflects the hierarchy and prevents repeating the data across multiple records. To define these structures Swallow2 uses a taxonomy file (defining the hierarchy) and as many classes files as necessary (defining the data fields of each class).
+- **Records:** Records are defined on the workflow file and the controlled vocabularies files. The workflow defines the structure of the metadata schema that's unique to each record, for example the title or the creation date. If the property values are governed by a controlled vocabulary, this should be defined in a vocabulary file and referenced from the workflow.
+
+In figure 2 we can see how all these files are used by UX engine to generate the edit interfaces, filter facets and display the data correctly.
+
+In the following sections, we will looking in more detail at each of the configuration files.
+
+![](https://github.com/lib-development-concordiaU/swallow2/blob/main/documentation/images/definition-files.png)
+
+_ Definition files diagram and data flow_
+
+### Building a Workflow
+
+#### The workflow file
+
+
+| " **schema\_version"** | \* | # The name of the schema |
+| "**steps":[** | \* | # For complex schemas Swallow2 allows the use of steps. Steps will be rendered as separated pages on the UX |
+| " **name"** | \* | # The name of the step |
+| " **type"** | \* | # Cardinality of the step: single or multiple |
+| " **help"** | | # URL of a help page for the step. |
+| "**fields":[{** | | # Array of data fields |
+| " **name":** | \* | # label to be display on the UX and key used to store the value |
+| " **Type":** | \* | # UX element to use to input/edit the values: shorttext, longtext, dropdown|vocabulary, lookup |
+| " **Source":** | | # Path to the vocabulary file |
+| " **help":** | | # URL of the help page for this field |
+| " **multiple":** | | # yes if is a repeatable field |
+| **}]** | | |
+| **]** | | |
