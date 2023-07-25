@@ -45,3 +45,58 @@ In the following sections, we will looking in more detail at each of the configu
 | **"help":** | | # URL of the help page for this field |
 | **"multiple":** | | # yes if is a repeatable field |
 
+Example: Item Description step of the Spoken Web Schema
+
+
+```
+{
+        "name": "Item_Description",
+        "type":"single",
+        "help":"https://spokenweb-metadata-scheme.readthedocs.io/en/latest/5-metadata-fields.html#title",
+        "fields":[
+            {
+                "name": "title",
+                "type":"longtext"
+            },
+            {
+                "name": "title source",
+                "type":"shorttext"
+            },
+            {
+                "name": "title note",
+                "type":"longtext"
+            },
+            {
+                "name": "language",
+                "type":"dropdown|vocabulary",
+                "source":"Vocabulary/Language.json”
+            },
+            {
+                "name": "production context",
+                "type":"dropdown|vocabulary",
+                "source":"Vocabulary/ProductionContext.json”
+            },
+            {
+                "name": "genre",
+                "type":"dropdown|vocabulary",
+                "source":"Vocabulary/Genre.json”
+                "multiple":"yes"
+            },
+            {
+                "name": "series title",
+                "type":"shorttext"
+            },
+            {
+                "name": "subseries title",
+                "type":"shorttext"
+            },
+            {
+                "name": "identifiers",
+                "type":"shorttext",
+                "multiple":"yes"
+            }
+
+        ]
+    },
+
+```
