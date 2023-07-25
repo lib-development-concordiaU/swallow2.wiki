@@ -120,3 +120,14 @@ Abstraction layer to manage the json portion of the records more easily.
 | **setValue** | key, value | Sets the key to given value |
 | **getJson** | | Json encoded string of the values array |
 
+
+### Permission
+
+Extends DB. Implements CRUD functionality for the permission table.
+
+| **Methods** | **Inputs** | **Output** |
+| --- | --- | --- |
+| **selectByCataloguer** | CataloguerID | Updates the objects list with all permissions associated with the given cataloguer |
+| **add** | cataloguerID, classID, role | Creates a new permission on the DB. |
+| **delete** | cataloguerID, classID | Removes the permission from the DB |
+| **hasAccess** | cataloguerID, classID | True if the permission exists. False otherwise. |
