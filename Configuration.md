@@ -39,11 +39,11 @@ In the following sections, we will looking in more detail at each of the configu
 | **"type"** | \* | # Cardinality of the step: single or multiple |
 | **"help"** | | # URL of a help page for the step. |
 | **"fields":** | | # Array of data fields |
-| **"name":** | \* | # label to be display on the UX and key used to store the value |
-| **"Type":** | \* | # UX element to use to input/edit the values: shorttext, longtext, dropdown|vocabulary, lookup |
-| **"Source":** | | # Path to the vocabulary file |
-| **"help":** | | # URL of the help page for this field |
-| **"multiple":** | | # yes if is a repeatable field |
+| fields->**"name":** | \* | # label to be display on the UX and key used to store the value |
+| fields->**"Type":** | \* | # UX element to use to input/edit the values: shorttext, longtext, dropdown|vocabulary, lookup |
+| fields->**"Source":** | | # Path to the vocabulary file |
+| fields->**"help":** | | # URL of the help page for this field |
+| fields->**"multiple":** | | # yes if is a repeatable field |
 
 Example: Item Description step of the Spoken Web Schema
 
@@ -108,9 +108,9 @@ Example: Item Description step of the Spoken Web Schema
 #### Controlled vocabularies
 | **Field Name** | Mandatory | Description |
 | --- | --- | --- |
-| **"values":[** | \* | # Array of values |
-| **"label",** | \* | # Display label to use. Value to stored |
-| **"uri"** | | # URI pointing to the label concept. Used for linked data exports |
+| **"values":** | \* | # Array of values |
+| values->**"label",** | \* | # Display label to use. Value to stored |
+| values->**"uri"** | | # URI pointing to the label concept. Used for linked data exports |
 
 Example: Shortened version of the Spoken Web rights controlled vocabulary
 
@@ -159,11 +159,58 @@ Example: Shortened version of the Spoken Web rights controlled vocabulary
 | --- | --- | --- |
 | **"version"** | \* | # The name of the schema |
 | **"hierarchy":** | \* | # Nested array defining the classes structute |
-| **"label"** | \* | # class name |
-| **"definition"** | \* | # path the metadata field definition file |
-| **"sub\_classes":** | \* | # Array of sub classes (children classes) |
-| **"label"** | \* | |
-| **"definition"** | \* | |
-| **"sub\_classes":[]** | \* | # If is a final class set to an empty array |
+| hierarchy->**"label"** | \* | # class name |
+| hierarchy->**"definition"** | \* | # path the metadata field definition file |
+| hierarchy->**"sub\_classes":** | \* | # Array of sub classes (children classes) or if is a final class set to an empty array |
+
+Example
+```
+"version":"1",
+   "hierarchy":[
+       {
+           "label":"partner_institution",
+           "definition":"partner_institution.json",
+           "sub_classes":[
+                {
+                "label":"collection",
+                "definition":"collection.json",
+                "sub_classes":[
+                    {
+                        "label":"series",
+                        "definition":"series.json",
+                        "sub_classes":[]
+                    }
+                ]
+                }
+            ]
+       }
+   ] 
+```
+
+
+#### Defining the classes
+
+| **Field Name** | Mandatory | Description |
+| --- | --- | --- |
+| " **name"** | \* | # The name of the class |
+| " **version"** | \* | # schema version number |
+| "**fields":** | \* | # Array of properties use to describe the class |
+| fields->"**name"** | \* | # Field name |
+| fields->"**type"** | \* | # shorttext or longtext |
+
+Example
+
+```
+{
+    "name":"collection",
+    "version":"1",
+    "fields":[
+        {
+            "name": "description",
+            "type":"longtext"
+         }
+    ]
+}
+```
 
 
